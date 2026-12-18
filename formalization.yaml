@@ -1,0 +1,118 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Copositive matrices of size at least five have no spectrahedral lift or positive definition"
+  description: >-
+    A real symmetric matrix is copositive if its quadratic form is
+    nonnegative on the nonnegative orthant. For every n at least five,
+    the cone of such matrices is not a spectrahedral shadow. Even a
+    positive first-order formula using arbitrary spectrahedra, equality
+    and disequality, with both existential and universal quantifiers,
+    cannot define this cone. This is Corollary 3.18 of Bodirsky, Kummer
+    and Thom. The proof uses the Horn form and a separating functional
+    to construct partial linear maps preserving all the allowed formulas
+    while failing to preserve copositivity.
+  authors: ["Mario Kummer"]
+  responsible_maintainers: ["Mario Kummer"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.OC", "math.LO"]
+  msc2020: ["90C22", "14P10", "03C40"]
+
+sources:
+  - title: "Spectrahedral shadows and completely positive maps on real closed fields"
+    authors: ["Manuel Bodirsky", "Mario Kummer", "Andreas Thom"]
+    type: "Journal of the European Mathematical Society 28 (2026), no. 5, 2233–2259"
+    id: "10.4171/JEMS/1509"
+    location: "Corollary 3.18, p. 2246. https://doi.org/10.4171/JEMS/1509"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    note: >-
+      The proof specializes the obstruction in Propositions 3.11 and 3.12
+      and Theorem 3.15 to the Horn form of Example 3.4. It proves the
+      required analogues of Theorem 2.13 and Theorem 3.7 directly. The
+      journal numbering is used throughout. See also arXiv:2206.06312.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Both conclusions of Corollary 3.18 for every natural n at least five,
+    over the real numbers. There is no bound on the auxiliary dimension,
+    pencil size, number of quantifiers or quantifier alternations.
+    Only BKT.corollary_3_18 is selected for comparison. No general
+    equivalence theorem about arbitrary polynomial supports is claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "BKT.corollary_3_18"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Parallel Codex agents read the supplied article, searched Mathlib,
+        developed the specialized argument, wrote the Lean modules and
+        checked them with Lean 4.37.0, Lake and Mathlib v4.37.0. Checks
+        included builds, inspection of proof axioms, and a comparison of
+        the formal statement with the two claims in the published source.
+      cost:
+        spend_usd: "not tracked"
+        hardware: "Hosted model inference and local CPU for Lean"
+      prompting_notes: >-
+        Formalize Corollary 3.18 and its proof and prepare a Palomar
+        submission following the author's preceding Lean project.
+  notes: >-
+    Mario Kummer supplied the article, selected the result and requested
+    the same submission setup as in his earlier project. Codex developed
+    the Lean proof and prepared the verification and publication files.
+  spend_usd: "not tracked"
+
+fidelity:
+  divergences: >-
+    No known change to either conclusion. Symmetric matrices use all
+    n squared coordinates with symmetry imposed explicitly. Inequality
+    means disequality as in Proposition 3.12. The syntax uses real
+    matrix pencils and finite blocks of variables. The proof specializes
+    the paper's method to the Horn form. An elementary order-of-vanishing
+    argument replaces the Nullstellensatz step. Finite-dimensional convex
+    separation, two countable ultrapowers, a Cauchy kernel and finite
+    partial linear maps replace the use of a Hahn field automorphism of
+    the underlying vector space and general transfer and preservation
+    theorems. All required instances are proved in the repository or
+    imported from Mathlib.
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["OpenAI Codex (GPT-6)"]
+  notes: >-
+    The agents checked the mathematical definitions, source correspondence,
+    treatment of both quantifiers and extension to all n at least five.
+    No independent human review of the Lean proof is claimed.
+
+alignment:
+  namespace: "BKT"
+  statements:
+    - source: "Corollary 3.18"
+      lean: "BKT.corollary_3_18"
+      module: "Solution"
+      status: "proved"
+      note: "The challenge states both conclusions as one conjunction."
+    - source: "Example 3.4"
+      lean: "BKT.horn_no_sos"
+      module: "BKT318.Horn"
+      status: "proved"
+      note: "Coefficient form of the group-ring obstruction over the reals."
+
+acknowledgements: >-
+  Lean and Mathlib contributors. The project layout, dependency pins,
+  licence and validation scripts are based on PalomarRegistry/PalomarTemplate.
